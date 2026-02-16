@@ -1,0 +1,55 @@
+---
+- name: Install nginx
+  package:
+    name: nginx
+    state: present
+
+- name: Ensure frontend docroot exists
+  file:
+    path: "{{ frontend_docroot }}"
+    state: directory
+    owner: "www-data"
+    group: "www-data"
+    mode: '0755'
+
+- name: Copy static index.html to frontend docroot
+  copy:
+    src: index.html
+    dest: "{{ frontend_docroot }}/index.html"
+    owner: "www-data"
+    group: "www-data"
+    mode: '0644'
+  notify:
+    - reload nginx
+
+- name: Deploy nginx site configuration
+  template:
+    src: nginx.conf.j2
+    dest: /etc/nginx/sites-available/frontend.conf
+    owner: "{{ user }}"
+    group: "{{ user }}"
+    mode: '0644'
+  notify:
+    - reload nginx
+ 
+- name: Enable frontend site
+  file:
+    src: /etc/nginx/sites-available/frontend.conf
+    dest: /etc/nginx/sites-enabled/frontend.conf
+    state: link
+    force: true
+  notify:
+    - reload nginx
+
+- name: Disable default nginx site if exists
+  file:
+    path: /etc/nginx/sites-enabled/default
+    state: absent
+  notify:
+    - reload nginx
+
+- name: Ensure nginx is running and enabled
+  service:
+    name: nginx
+    state: started
+    enabled: true
