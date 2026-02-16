@@ -1,0 +1,65 @@
+# .gitignore — projet Ansible
+# Generated for an Ansible playbook/roles workspace
+
+# --- OS / editors ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*~
+.#*
+*.log
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+.env
+.venv/
+venv/
+ENV/
+.mypy_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# --- Ansible ---
+# retry files created by ansible-playbook
+*.retry
+# local ansible cache / tmp
+.ansible/
+# vault password files (don't commit plaintext vault passwords)
+vault_password.txt
+.vault_pass.txt
+*.vault_pass
+
+# --- Sensitive files / keys ---
+*.pem
+*.key
+*.crt
+*.der
+credentials.yml
+secrets.yml
+
+# --- Tests / local inventories ---
+roles/*/tests/inventory
+roles/*/tests/*.retry
+
+# --- Inventory / vars ---
+# Ignore local inventory files and host/group variable directories
+inventory*.ini
+host_vars/
+group_vars/
+
+# --- Misc ---
+*.bak
+*.tmp
+
+# NOTE: main inventory files (e.g. `inventory_demo.ini`) are often committed; only ignore them
+# if they contain sensitive data (they are now matched by `inventory*.ini`).
+troistiersdeploy.sh
