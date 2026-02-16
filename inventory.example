@@ -1,0 +1,7 @@
+[backend]
+# Remplacez par l'IP de votre serveur backend
+backend1 ansible_host=0.0.0.0 ansible_user=votre_utilisateur
+
+[frontend]
+# Remplacez par l'IP de votre serveur frontend
+frontend1 ansible_host=0.0.0.0 ansible_user=votre_utilisateur

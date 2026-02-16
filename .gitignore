@@ -63,3 +63,4 @@ group_vars/
 # NOTE: main inventory files (e.g. `inventory_demo.ini`) are often committed; only ignore them
 # if they contain sensitive data (they are now matched by `inventory*.ini`).
 troistiersdeploy.sh
+premier_playbook.yml
