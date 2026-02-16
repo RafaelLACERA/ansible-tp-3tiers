@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title> Demo 3 tiers </title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 2rem; }
+        input { padding: 0.3rem; }
+        button { padding: 0.3rem 0.6rem; }
+        ul { padding-left: 1rem; margin-bottom: 1rem; }
+    </style>
+</head>
+<body>
+    <h1>{{ app_title }}</h1>
+    <form id="note-form">
+        <input type="text" id="note-input" placeholder="Entrez une note" />
+        <button type="submit">Ajouter</button>
+    </form>
+    <ul id="notes-list"></ul>
+    <script>                
+        document.getElementById('note-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const note = document.getElementById('note-input').value;
+            if (note) {
+                fetch('/api/notes', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ note })
+                }).then(response => response.json())
+                  .then(data => {
+                      const li = document.createElement('li');
+                      li.textContent = data.note;
+                      document.getElementById('notes-list').appendChild(li);
+                      document.getElementById('note-input').value = '';
+                  });
+            }
+        });
+    </script>
+</body>
+</html>
